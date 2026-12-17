@@ -4,6 +4,7 @@
   bashNonInteractive,
   jq,
   flock,
+  coreutils,
   gh,
   shellcheck-minimal,
 }:
@@ -37,6 +38,7 @@ stdenvNoCC.mkDerivation {
       runtimePath = lib.makeBinPath [
         jq
         flock
+        coreutils
         gh
       ];
     in
