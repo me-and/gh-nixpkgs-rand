@@ -77,4 +77,12 @@ stdenvNoCC.mkDerivation {
     + ''
       runHook postInstallCheck
     '';
+
+  meta = {
+    description = "Select a random open issue or pull request in the GitHub Nixpkgs repository";
+    homepage = "https://github.com/me-and/gh-nixpkgs-rand";
+    license = lib.licenses.mit;
+    maintainers = [ lib.maintainers.me-and ];
+    mainProgram = "gh-nixpkgs-rand";
+  };
 }
