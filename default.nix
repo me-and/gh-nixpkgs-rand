@@ -1,5 +1,4 @@
-{ lib ? import <nixpkgs/lib>, pkgs ? import <nixpkgs> { } }:
-lib.packagesFromDirectoryRecursive {
-  inherit (pkgs) callPackage newScope;
-  directory = ./pkgs;
-}
+{
+  pkgs ? import <nixpkgs> { },
+}:
+pkgs.callPackage ./gh-nixpkgs-rand/package.nix { }

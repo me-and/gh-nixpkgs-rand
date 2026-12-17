@@ -2,6 +2,8 @@
 set -euo pipefail
 shopt -s extglob
 
+export PATH
+
 declare -ir EX_USAGE=64
 declare -ir EX_UNAVAILABLE=69
 declare -ir EX_SOFTWARE=70
