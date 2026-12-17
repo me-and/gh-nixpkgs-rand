@@ -52,11 +52,15 @@ stdenvNoCC.mkDerivation {
     let
       doShellCheck = lib.meta.availableOn stdenvNoCC.buildPlatform shellcheck-minimal.compiler;
       extraShellChecks = [
+        "add-default-case"
+        "avoid-negated-conditions"
         "check-extra-masked-returns"
         "check-set-e-suppressed"
+        "check-unassigned-uppercase"
         "deprecate-which"
-        "require-double-brackets"
         "quote-safe-variables"
+        "require-double-brackets"
+        "useless-use-of-cat"
       ];
     in
     ''
@@ -66,7 +70,6 @@ stdenvNoCC.mkDerivation {
     + lib.optionalString doShellCheck ''
       ${lib.getExe shellcheck-minimal} \
           --enable ${lib.concatStringsSep "," extraShellChecks} \
-          --exclude SC2016 \
           "$out"/bin/gh-nixpkgs-rand
     ''
     + ''
