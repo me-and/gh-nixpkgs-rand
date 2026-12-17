@@ -1,0 +1,12 @@
+{
+  description = "Select a random open issue or pull request in the GitHub Nixpkgs repository";
+
+  inputs.nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+
+  outputs = { nixpkgs, self }: {
+    packages = builtins.mapAttrs (system: pkgs: {
+      gh-nixpkgs-cli = import ./. { inherit pkgs; };
+      default = self.packages.${system}.gh-nixpkgs-cli;
+    }) nixpkgs.legacyPackages;
+  };
+}
