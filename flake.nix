@@ -12,6 +12,8 @@
     # The only check is whether the package builds.
     checks = self.packages;
 
+    overlays.default = final: prev: { gh-nixpkgs-cli = import ./. { pkgs = final; }; };
+
     formatter = builtins.mapAttrs (system: pkgs: pkgs.nixfmt-tree) nixpkgs.legacyPackages;
   };
 }
