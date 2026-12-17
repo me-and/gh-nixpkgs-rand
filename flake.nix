@@ -8,5 +8,7 @@
       gh-nixpkgs-cli = import ./. { inherit pkgs; };
       default = self.packages.${system}.gh-nixpkgs-cli;
     }) nixpkgs.legacyPackages;
+
+    formatter = builtins.mapAttrs (system: pkgs: pkgs.nixfmt-tree) nixpkgs.legacyPackages;
   };
 }
