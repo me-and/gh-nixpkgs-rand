@@ -18,14 +18,25 @@ stdenvNoCC.mkDerivation {
   src = builtins.path {
     name = "gh-nixpkgs-rand-src";
     path = ./.;
-    # Trivial changes to this file shouldn't change the output.
-    filter = (path: type: baseNameOf path != "package.nix");
+    # Only include the files that are actually relevant.
+    #
+    # I'd prefer to put the files I care about in a subdirectory, but
+    # interpreted GitHub plugins don't get recognised as such if the executable
+    # isn't in the root of the repository.
+    filter = (
+      path: type:
+      builtins.elem (baseNameOf path) [
+        "gh-nixpkgs-rand"
+        "updates.jq"
+        "display.jq"
+      ]
+    );
   };
 
   installPhase = ''
     runHook preInstall
 
-    install -D gh-nixpkgs-rand.sh "$out"/bin/gh-nixpkgs-rand
+    install -D -m755 -t"$out"/bin gh-nixpkgs-rand
     install -D -m644 -t"$out"/lib updates.jq display.jq
 
     runHook postInstall
