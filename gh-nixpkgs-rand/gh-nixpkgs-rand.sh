@@ -10,6 +10,53 @@ declare -ir EX_SOFTWARE=70
 declare -ir EX_TEMPFAIL=75
 declare -ir EX_CONFIG=78
 
+usage () {
+    cat <<'EOF'
+gh-nixpkgs-rand - pick a random open issue or PR from Nixpkgs
+
+Synopsis:
+    gh-nixpkgs-rand [-h] [-a|-i|-p] [-f...] [-w] [-n <number>]
+
+Description:
+    Not sure where to start with the Nixpkgs issue and PR backlog?  Pick at
+    random!  gh-nixpkgs-pr will cache the open issues and pull requests, and
+    pick an open one for you to look at and hopefully resolve.
+
+Options:
+    -h, --help
+        Print this help text.
+
+    -a, --all
+        Select from all open issues and pull requests.  This is the default.
+
+    -i, --issue
+        Only pick from the available issues, not pull requests.
+
+    -p, --pr
+        Only pick from the available pull requests, not issues.
+
+    -n <number>, --count=<number>
+        Pick this many open issues or pull requests.  Default 1.
+
+    -f, --force
+        By default, gh-nixpkgs-rand will keep a cache of open issues and pull
+        requests for 60 minutes.  If the cache is older than that, it'll fetch
+        changes since the last update and update itself from that change log.
+        If the cache is older than 28 days, it will throw away the existing
+        cache, as rebuilding the cache from scratch is probably quicker than
+        processing the change log.
+
+        Specify `--force` once to have gh-nixpkgs-rand refresh the cache even
+        if it's less than 60 minutes old.  Specify it twice to rebuild the
+        cache entirely even if it's less than 28 days old.
+
+    -w, --web
+        Open the selected issue(s) and pull request(s) using your web browser.
+        Defaults to using `$BROWSER` if set in your environment, or to
+        `xdg-open` if not.
+EOF
+}
+
 open=
 max_age=$(( 60 * 60 )) # 1hr
 # Rebuild age based on some experimentation: somewhere around this mark, the
@@ -22,6 +69,12 @@ count=1
 mode='all'
 while (( $# > 0 )); do
     case "$1" in
+        # Usage instructions
+        --help|-h)
+            usage
+            exit 0
+            ;;
+
         # Mode
         --all|-a)
             mode='all'
@@ -51,7 +104,7 @@ while (( $# > 0 )); do
             ;;
 
         # Expand short options that don't take parameters.
-        -[aipfw]*)
+        -[haipfw]*)
             set -- "${1:0:2}" "-${1:2}" "${@:2}"
             ;;
 
@@ -66,7 +119,8 @@ while (( $# > 0 )); do
             ;;
 
         *)
-            printf 'gh-nixpkgs-rand: unexpected argument %q\n' "$1" >&2
+            printf 'gh-nixpkgs-rand: unexpected argument %q\n\n' "$1" >&2
+            usage >&2
             exit "$EX_USAGE"
             ;;
     esac
