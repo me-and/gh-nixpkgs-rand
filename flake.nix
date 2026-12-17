@@ -9,6 +9,9 @@
       default = self.packages.${system}.gh-nixpkgs-cli;
     }) nixpkgs.legacyPackages;
 
+    # The only check is whether the package builds.
+    checks = self.packages;
+
     formatter = builtins.mapAttrs (system: pkgs: pkgs.nixfmt-tree) nixpkgs.legacyPackages;
   };
 }
